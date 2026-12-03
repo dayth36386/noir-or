@@ -49,3 +49,11 @@ src/
   proxy.ts         redirects / to the reader's language
 public/models/     luxury_chess.glb, the chess set
 ```
+
+## Deployment
+
+GitHub Actions runs lint, format and type checks on every push, then deploys
+to Vercel: `main` goes to production at https://noir-or-bay.vercel.app, any
+other branch gets a preview link, shown on the run and in the commit's
+deployments. The workflow needs a `VERCEL_TOKEN` repository secret. Vercel's
+own Git deployments are turned off in `vercel.json` so each push builds once.
