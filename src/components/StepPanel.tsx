@@ -68,20 +68,20 @@ export default function StepPanel({
       {lesson.body.map((p) => (
         <p
           key={p.th}
-          className="measure mt-3 text-[0.9375rem] leading-[1.7] text-ink/90 md:mt-4 md:text-[1.0625rem] md:leading-[1.8]"
+          className="measure mt-3 text-[0.9375rem] leading-[1.7] text-ink/90 md:mt-4 md:text-[1.0625rem] md:leading-[1.8] short:mt-3 short:text-[0.9375rem] short:leading-[1.7]"
         >
           {p[lang]}
         </p>
       ))}
 
-      <div className="step-card mt-5 md:mt-8" aria-live="polite">
+      <div className="step-card mt-5 md:mt-8 short:mt-5" aria-live="polite">
         {current ? (
           <>
             <p className="text-sm text-muted">
               {n > 1 ? t.moveOf(shown, n) : t.theMove}
             </p>
             <p className="san mt-1">{current.san}</p>
-            <p className="measure mt-2 min-h-[3.4em] text-ink md:mt-3">
+            <p className="measure mt-2 min-h-[3.4em] text-ink md:mt-3 short:mt-1.5">
               {current.note[lang]}
             </p>
           </>
@@ -89,7 +89,7 @@ export default function StepPanel({
           <>
             <p className="text-sm text-muted">{t.moveCount(n)}</p>
             <p className="san san-idle mt-1">{t.scrollToPlay}</p>
-            <p className="measure mt-2 min-h-[3.4em] text-ink/70 md:mt-3">
+            <p className="measure mt-2 min-h-[3.4em] text-ink/70 md:mt-3 short:mt-1.5">
               {t.scrollNote}
             </p>
           </>
@@ -99,11 +99,11 @@ export default function StepPanel({
       {n > 1 && (
         <nav
           aria-label={t.movesIn(title)}
-          className="scoresheet mt-6 hidden md:block"
+          className="scoresheet mt-6 hidden md:block short:mt-4"
         >
           <ol>
             {rows(steps, n > 3).map((row, r) => (
-              <li key={r} className="flex items-baseline gap-5">
+              <li key={r} className="flex items-baseline gap-5 short:gap-2">
                 {row.number !== null && (
                   <span className="w-6 text-sm text-muted tabular-nums">
                     {row.number}.
@@ -113,7 +113,7 @@ export default function StepPanel({
                   <button
                     key={i}
                     type="button"
-                    className="move min-w-[5.5rem] text-left"
+                    className="move min-w-[5.5rem] text-left short:min-w-0"
                     aria-current={shown === i + 1 ? "step" : undefined}
                     onClick={() => go(i)}
                   >

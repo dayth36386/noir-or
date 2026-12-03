@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Laptop screens with little height, where the sticky lesson panel has to tighten up to fit under the header */
+@custom-variant short (@media (min-width: 48rem) and (max-height: 52rem));
+
 /* Palette taken from the set's own materials. Dark: Nero Marquina with gold. Light: Calacatta with bronze. */
 @theme {
   --color-ground: #121013; /* page and stage */
@@ -280,6 +283,32 @@ body {
   }
   .scoresheet .move[aria-current="step"] {
     color: var(--color-highlight);
+  }
+
+  /* Same as the short variant: headings scale with the height too, and the scoresheet runs on like a written game */
+  @media (min-width: 48rem) and (max-height: 52rem) {
+    .display-2 {
+      font-size: clamp(1.9rem, min(3.4vw, 5.4vh), 3.3rem);
+    }
+    .san {
+      font-size: clamp(2.1rem, min(4.6vw, 6.4vh), 4.2rem);
+    }
+    .step-card {
+      padding-top: 1rem;
+    }
+    .scoresheet ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.5rem;
+      padding-top: 0.6rem;
+    }
+    .scoresheet li {
+      padding-block: 0;
+      border-bottom: 0;
+    }
+    .scoresheet .move {
+      font-size: 1.15rem;
+    }
   }
 
   .btn {

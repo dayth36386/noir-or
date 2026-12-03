@@ -90,7 +90,7 @@ function StepLesson({
       className="relative"
       style={{ height: `${n * 60 + 120}svh` }}
     >
-      <div className="sticky top-0 flex h-svh items-end pb-[7vh] md:items-center md:pb-0">
+      <div className="sticky top-0 flex h-svh items-end pb-[7vh] md:items-center-safe md:py-20 short:pt-20 short:pb-4">
         <div className="page-grid">
           <StepPanel index={index} lang={lang} />
         </div>
