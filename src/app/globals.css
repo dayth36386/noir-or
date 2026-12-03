@@ -1,0 +1,338 @@
+@import "tailwindcss";
+
+/* Palette taken from the set's own materials. Dark: Nero Marquina with gold. Light: Calacatta with bronze. */
+@theme {
+  --color-ground: #121013; /* page and stage */
+  --color-ink: #ece5d8; /* primary text */
+  --color-muted: #9b958b; /* secondary text */
+  --color-accent: #c9a35b; /* brushed gold: labels, buttons */
+  --color-highlight: #ecd39b; /* polished gold: the move, values, current item */
+
+  --font-display: var(--font-bodoni), var(--font-chonburi), "Didot", serif;
+  --font-sans:
+    var(--font-instrument), var(--font-plex-thai), ui-sans-serif, system-ui,
+    sans-serif;
+}
+
+/* gold darkens to bronze on the light ground so small text keeps 4.5:1 contrast */
+html[data-theme="light"] {
+  --color-ground: #e6e0d6;
+  --color-ink: #1a171c;
+  --color-muted: #5e5850;
+  --color-accent: #7a5a22;
+  --color-highlight: #6a4a14;
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  transition:
+    background-color 400ms ease,
+    color 400ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.8; /* Thai stacks vowels and tone marks above and below the line */
+  -webkit-font-smoothing: antialiased;
+}
+
+:lang(en) body {
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ground);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--color-highlight);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+@layer components {
+  /* 12-column grid with generous outer margins */
+  .page-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .measure {
+    max-width: 52ch;
+  }
+
+  /* Band of page colour the text sits on, between the 3D stage and the content: keeps every line on a calm ground */
+  .reading-band {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-ground) 96%, transparent) 0%,
+      color-mix(in srgb, var(--color-ground) 90%, transparent) 46%,
+      transparent 70%
+    );
+  }
+  @media (min-width: 768px) {
+    .reading-band {
+      inset: 0 auto 0 0;
+      width: min(54rem, 62vw);
+      background: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-ground) 95%, transparent) 0%,
+        color-mix(in srgb, var(--color-ground) 90%, transparent) 62%,
+        transparent 100%
+      );
+    }
+  }
+
+  /* keeps the chapter links legible when tall pieces pass behind them */
+  .site-header {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-ground) 88%, transparent) 0%,
+      color-mix(in srgb, var(--color-ground) 60%, transparent) 60%,
+      transparent 100%
+    );
+    padding-bottom: 1.5rem;
+  }
+
+  .reading {
+    text-shadow: 0 1px 14px
+      color-mix(in srgb, var(--color-ground) 70%, transparent);
+  }
+
+  .phrase {
+    display: inline-block;
+  }
+
+  .display-1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 4.4vw, 4.1rem);
+    font-weight: 400;
+    line-height: 1.22;
+    font-variation-settings: "opsz" 96;
+    text-wrap: balance;
+  }
+
+  :lang(en) .display-1 {
+    line-height: 1.04;
+    letter-spacing: -0.012em;
+  }
+
+  .display-2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 3.4vw, 3.3rem);
+    font-weight: 400;
+    line-height: 1.3;
+    font-variation-settings: "opsz" 40;
+  }
+
+  :lang(en) .display-2 {
+    line-height: 1.08;
+  }
+
+  /* the move being played, in algebraic notation */
+  .san {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+    line-height: 1.15;
+    color: var(--color-highlight);
+    font-variation-settings: "opsz" 28;
+  }
+  .san-idle {
+    font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+    color: var(--color-ink);
+  }
+  .step-card {
+    padding-top: 1.25rem;
+    border-top: 1px solid
+      color-mix(in srgb, var(--color-accent) 40%, transparent);
+  }
+
+  .value {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+  .value > :last-child {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1.3;
+    font-variation-settings: "opsz" 28;
+  }
+
+  /* legend for the marks drawn on the board */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .mark {
+    flex: none;
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+  .mark-moves {
+    background: radial-gradient(circle, #f2a93b 0 36%, transparent 40%);
+  }
+  .mark-captures {
+    border-radius: 50%;
+    border: 2px solid #ff5a3c;
+  }
+  .mark-focus {
+    border: 2px solid #f2a93b;
+  }
+
+  .values {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: 30rem;
+    border-top: 1px solid
+      color-mix(in srgb, var(--color-accent) 32%, transparent);
+  }
+  .values > div {
+    padding-top: 0.6rem;
+  }
+  .values dt {
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+  }
+  .values dd {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1.2;
+    color: var(--color-highlight);
+    font-variation-settings: "opsz" 28;
+  }
+
+  .tips {
+    max-width: 52ch;
+  }
+  .tips li {
+    position: relative;
+    padding: 0.55rem 0 0.55rem 1.6rem;
+    border-top: 1px solid
+      color-mix(in srgb, var(--color-accent) 24%, transparent);
+  }
+  .tips li::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 1.32rem;
+    width: 0.45rem;
+    height: 0.45rem;
+    background: var(--color-accent);
+    transform: rotate(45deg);
+  }
+
+  .scoresheet ol {
+    border-top: 1px solid
+      color-mix(in srgb, var(--color-accent) 40%, transparent);
+  }
+  .scoresheet li {
+    padding-block: 0.45rem;
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--color-accent) 22%, transparent);
+  }
+  .scoresheet .move {
+    justify-self: start;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--color-muted);
+    padding-inline: 0.15rem;
+    transition: color 200ms ease;
+    cursor: pointer;
+  }
+  .scoresheet .move:hover {
+    color: var(--color-ink);
+  }
+  .scoresheet .move[aria-current="step"] {
+    color: var(--color-highlight);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    border-radius: 999px;
+    font-weight: 500;
+    transition:
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease;
+  }
+  .btn-accent {
+    background: var(--color-accent);
+    color: var(--color-ground);
+  }
+  .btn-accent:hover {
+    background: var(--color-highlight);
+  }
+  .btn-line {
+    border: 1px solid color-mix(in srgb, var(--color-ink) 35%, transparent);
+    color: var(--color-ink);
+  }
+  .btn-line:hover {
+    border-color: var(--color-highlight);
+    color: var(--color-highlight);
+  }
+
+  /* language switch and theme toggle in the header */
+  .control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.85rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+    transition:
+      border-color 200ms ease,
+      color 200ms ease;
+  }
+  .control:hover {
+    border-color: var(--color-highlight);
+    color: var(--color-highlight);
+  }
+  .control-icon {
+    padding: 0;
+  }
+}
