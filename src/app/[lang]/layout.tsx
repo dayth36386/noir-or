@@ -40,6 +40,8 @@ const plexThai = IBM_Plex_Sans_Thai({
   weight: ["400", "500"],
 });
 
+const SITE_URL = "https://noir-or-bay.vercel.app";
+
 export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }));
 }
@@ -49,10 +51,35 @@ export async function generateMetadata({
 }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLang(lang)) return {};
+  const { title, description } = UI[lang];
+  // Link-preview card per language, rendered from the site's own 3D scene
+  const image = {
+    url: `/og/${lang}.jpg`,
+    width: 1200,
+    height: 630,
+    alt: title,
+  };
   return {
-    title: UI[lang].title,
-    description: UI[lang].description,
-    alternates: { languages: { th: "/th", en: "/en" } },
+    metadataBase: new URL(SITE_URL),
+    title,
+    description,
+    alternates: { canonical: `/${lang}`, languages: { th: "/th", en: "/en" } },
+    openGraph: {
+      type: "website",
+      siteName: "Noir & Or",
+      url: `/${lang}`,
+      title,
+      description,
+      locale: lang === "th" ? "th_TH" : "en_US",
+      alternateLocale: lang === "th" ? "en_US" : "th_TH",
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
   };
 }
 
