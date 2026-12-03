@@ -22,16 +22,16 @@ passant, promotion, check and checkmate.
 
 <table>
   <tr>
-    <td><img src="docs/screenshots/knight.jpg" alt="The knight lesson, with the squares it can reach marked in gold"></td>
-    <td><img src="docs/screenshots/checkmate.jpg" alt="Check and checkmate lesson at the final move, Qxf7#"></td>
+    <td width="50%"><img src="docs/screenshots/knight.jpg" alt="The knight lesson, with the squares it can reach marked in gold"></td>
+    <td width="50%"><img src="docs/screenshots/checkmate.jpg" alt="Check and checkmate lesson at the final move, Qxf7#"></td>
   </tr>
   <tr>
     <td align="center">The knight and the squares it can reach</td>
     <td align="center">Checkmate in four moves, step by step</td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/light-theme.jpg" alt="Promotion lesson in Thai with the light theme"></td>
-    <td><img src="docs/screenshots/hero-th.jpg" alt="Opening page in Thai"></td>
+    <td width="50%"><img src="docs/screenshots/light-theme.jpg" alt="Promotion lesson in Thai with the light theme"></td>
+    <td width="50%"><img src="docs/screenshots/hero-th.jpg" alt="Opening page in Thai"></td>
   </tr>
   <tr>
     <td align="center">Light theme</td>
